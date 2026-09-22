@@ -6,6 +6,8 @@
 
 ## 技术约定
 
+- 本仓库仅开源 Community 核心 MVP；README 中的 `v0.3.0` 只指该开源代码，不代表 Chrome 商店版。商店版为独立迭代的产品，免费与会员权益共用安装包；不得把商店能力描述为本仓库已实现的功能。
+
 - Chrome Extension Manifest V3
 - TypeScript + Vite，Popup 使用原生 DOM API
 - 页面采集、领域模型、Markdown 转换、下载职责分离

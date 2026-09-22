@@ -2,14 +2,31 @@
 
 官网 https://wx2md.com ｜ [Chrome 商店一键安装](https://chromewebstore.google.com/detail/wechat-to-markdown/kbijkembfnijlgpkeofanhpoaefkddim) ｜ [源码](https://github.com/wangshan9870/wechat-to-markdown)
 
-把读过的公众号文章，变成真正属于你的本地 Markdown 知识资产。
+本仓库是 **WeChat to Markdown 的 Community 开源核心 MVP**，提供用户主动打开的单篇公众号文章转 Markdown、可选图片 ZIP 和快捷保存。它不是 Chrome 商店版本的完整源码。
 
-- 本地不上传
-- MD / HTML / PDF / 图片
-- 合集分卷
-- Obsidian / 思源 / Typora / VS Code
+> [!NOTE]
+> **开源版 ≠ 商店免费版。** 本仓库 `v0.3.0` 与商店产品的 `3.x` 是两条独立的版本线，不是把同一份源码忘记更新版本号。商店版在同一个安装包内提供免费功能与会员（Pro / 完整版）功能；官网离线 ZIP 是商店产品的另一种安装渠道，不是开源 MVP。
 
-WeChat to Markdown (wx2md) is a local-first Chrome extension that saves WeChat Official Account articles as Markdown on your computer. Parsing and export run in the browser; article bodies are not uploaded to our servers. Official site: https://wx2md.com
+This repository contains the **Community core MVP**, not the full Chrome Web Store product. Community `v0.3.0` supports single WeChat article exports, optional local images and quick saving. The independently versioned store product combines a free plan and paid Pro features in one extension.
+
+## 开源版、商店免费版与会员版的区别
+
+| 能力 | 本仓库 Community MVP | 商店产品：免费使用 | 商店产品：会员（Pro） |
+| --- | --- | --- | --- |
+| 版本与代码 | `v0.3.0`，MIT 开源 | 商店产品独立迭代，以商店展示为准 | 与免费版共用安装包和版本号 |
+| 公众号单篇 Markdown / 图片 ZIP | 支持；无会员或月度额度机制 | 每月 10 次单篇导出，适用下述额度规则 | 有效授权期间不限次数；已购永久授权永久不限次 |
+| 普通文章型网页 | 此 MVP 未提供 | 支持博客、新闻、教程等可识别正文的网页 | 支持，适用相同识别与访问边界 |
+| HTML、PNG、PDF | 此 MVP 未提供 | HTML、PNG 与 Markdown、附图 ZIP 共用单篇额度；浏览器 PDF 打印暂不计次 | 有效授权期间不限次数 |
+| 本地文章库 | 此 MVP 未提供 | 主动入库、阅读、搜索、单篇删除及手动 JSON 备份恢复 | 另含归档合集管理、批量处理、知识库联动等进阶能力 |
+| 公众号合集归档 | 此 MVP 未提供 | 可试用一次，最多 5 篇，与单篇额度分开 | 用户主动发起的完整、分卷、增量归档及断点继续 |
+
+商店免费单篇额度按北京时间自然月计算，失败或取消不扣次；上述额度不适用于本仓库源码构建的 Community MVP。当前套餐、免费范围和试用规则见[官网权益说明](https://wx2md.com/purchase/#compare)。商店版本与更新时间以 [Chrome 商店](https://chromewebstore.google.com/detail/wechat-to-markdown/kbijkembfnijlgpkeofanhpoaefkddim)为准，官方离线包版本以[下载页](https://wx2md.com/download/)为准，两个渠道可能因审核进度暂时不同。
+
+商店产品不只支持公众号：也能在用户主动点击扩展后保存博客、新闻和教程等普通文章型网页。复杂应用、特殊排版或动态加载内容可能无法完整识别，不承诺支持所有网站，也不绕过登录、付费墙或访问控制。此能力不在当前开源 MVP 中。
+
+**使用完整产品**请从[官网下载安装页](https://wx2md.com/download/)选择商店或离线渠道；**学习、审计或二次开发核心转换流程**可按下文从源码构建。MIT 许可证仅覆盖本仓库公开的代码和原创材料，不表示完整商店产品源码均已开源。
+
+## 开源 MVP 说明
 
 将你有权访问的微信公众号文章保存为 Markdown，方便个人阅读、研究和知识整理。
 
@@ -17,12 +34,12 @@ WeChat to Markdown (wx2md) is a local-first Chrome extension that saves WeChat O
 - [使用支持](https://wx2md.com/support/)
 - [隐私政策](https://wx2md.com/privacy/)
 
-WeChat to Markdown 是一个本地优先的 Chrome 扩展：不需要账号、后端或数据库，文章解析和 Markdown 生成均在你的浏览器中完成。
+本仓库的 Community MVP 不需要账号、后端或数据库，文章解析和 Markdown 生成均在你的浏览器中完成。商店产品另有本地文章库、授权和更新服务，数据边界见官网隐私政策；以下功能、构建与权限说明仅针对开源 MVP。
 
 > [!IMPORTANT]
 > 本项目是一款通用的格式转换工具，不提供文章内容，也不代表用户取得了文章的复制、传播、改编或商业使用授权。请仅处理你有权访问和使用的内容。
 
-## 功能
+## 开源 MVP 功能
 
 - 识别当前微信公众号文章页
 - 提取标题、公众号、作者、发布时间和正文
@@ -37,7 +54,7 @@ WeChat to Markdown 是一个本地优先的 Chrome 扩展：不需要账号、�
 
 “下载文章图片”默认关闭：关闭时导出 `.md` 并保留网络图片；开启时导出 `.zip`，Markdown 中的图片地址会改为 `./images/` 下的本地文件。该偏好会保存在浏览器本地，并同时用于页面右下角的快捷保存按钮。
 
-如果个别图片下载失败，导出的 Markdown 会为这些图片保留原网络地址，并在完成时显示失败数量。当前版本只处理用户主动打开并点击保存的单篇文章，不提供批量抓取、自动遍历、登录绕过、付费内容解锁或访问控制规避能力。
+如果个别图片下载失败，导出的 Markdown 会为这些图片保留原网络地址，并在完成时显示失败数量。当前开源 MVP 只处理用户主动打开并点击保存的单篇公众号文章，不提供合集归档或批量处理。所有版本均不提供登录绕过、付费内容解锁或访问控制规避能力。
 
 ## 快捷键
 
@@ -45,19 +62,21 @@ WeChat to Markdown 是一个本地优先的 Chrome 扩展：不需要账号、�
 
 如需修改快捷键，请打开 `chrome://extensions/shortcuts`。如果扩展刚更新但当前文章页尚未刷新，快捷保存会通过扩展图标提示刷新页面后重试。
 
-当前版本：`v0.3.0`。
+当前开源 MVP 版本：`v0.3.0`，与商店产品版本独立。
 
 ## 安装
 
 ### 从 Chrome Web Store 安装（推荐）
 
-本扩展已上架 Chrome Web Store，打开商店页面即可一键安装，无需开发者模式：
+安装商店产品可直接使用免费功能，并按需购买会员，无需开发者模式。此安装包不是本仓库 `v0.3.0` 的编译产物：
 
 [![Install WeChat to Markdown from Chrome Web Store](https://storage.googleapis.com/web-dev-uploads/image/WlD8wC6g8gYhMCkbSEvY4Usoq1/HRs9MPufa1J1h5glNhut.png)](https://chromewebstore.google.com/detail/wechat-to-markdown/kbijkembfnijlgpkeofanhpoaefkddim)
 
 也可以直接在 Chrome Web Store 搜索 **WeChat to Markdown**。
 
-### 从源码构建
+### 从源码构建开源 MVP
+
+以下步骤仅构建本仓库的 Community 功能，不会获得商店产品的文章库、合集归档、普通网页适配或会员功能。
 
 需要 Node.js 20 或更高版本。
 
@@ -120,7 +139,7 @@ IndexNow 密钥文件位于 `site/<32 位十六进制>.txt`，部署后必须能
 
 如果你的使用场景涉及组织内部共享、商业产品、批量处理、AI 数据集或跨境传输，请在使用前取得权利人授权并咨询专业法律人士。
 
-## 隐私与安全
+## 开源 MVP 的隐私与安全
 
 - 本项目不设置服务器，不收集账号、Cookie、浏览历史或导出的文章内容。
 - 扩展只在 `https://mp.weixin.qq.com/*` 页面注入内容脚本。
@@ -164,7 +183,7 @@ src/popup/    扩展交互界面
 tests/        单元测试
 ```
 
-## 路线图
+## 开源 MVP 路线图
 
 - 可配置文件命名规则
 - 可选 Front Matter 字段
