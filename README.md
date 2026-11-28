@@ -4,16 +4,13 @@ WeChat to Markdown (wx2md) 是由望山开发的本地优先 Chrome/Edge 扩展�
 
 WeChat to Markdown (wx2md) is a local-first Chrome/Edge extension developed by 望山 that saves WeChat Official Account articles as Markdown. Content is processed locally and is not uploaded. Official site: https://wx2md.com
 
-本仓库是 Community 开源核心，版本 `v0.3.0`。源码只包含公众号单篇 Markdown、图片 ZIP 和快捷保存，不代表官网分发的商店产品。商店产品在一个安装包内提供免费与会员权益，另含普通文章型网页、本地文章库和合集等能力。官网仅提供 Chrome 和 Edge 官方商店在线安装，不再分发离线安装包。当前能力和套餐见 [常见问题](https://wx2md.com/faq/) 与 [购买页](https://wx2md.com/purchase/)。
+本仓库是 Community 开源核心，版本 `v0.3.0`。源码只包含公众号单篇 Markdown、图片 ZIP 和快捷保存，不等同于商店免费版。商店产品在一个安装包内提供免费与会员权益，另含普通文章型网页、本地文章库和合集等能力。官网仅提供 Chrome 和 Edge 官方商店在线安装，不再分发离线安装包。当前能力和套餐见 [常见问题](https://wx2md.com/faq/) 与 [购买页](https://wx2md.com/purchase/)。
 
 官网 https://wx2md.com ｜ [Chrome 商店一键安装](https://chromewebstore.google.com/detail/wechat-to-markdown/kbijkembfnijlgpkeofanhpoaefkddim) ｜ [源码](https://github.com/wangshan9870/wechat-to-markdown)
 
-把读过的公众号文章，变成真正属于你的本地 Markdown 知识资产。
+This repository contains the Community edition, not the full store product. Community `v0.3.0` exports individual WeChat articles to Markdown, optionally saves images locally, and supports quick saving. The store extension is versioned independently and offers free and paid features in one installation.
 
-- 本地不上传
-- MD / HTML / PDF / 图片
-- 合集分卷
-- Obsidian / 思源 / Typora / VS Code
+## 开源版说明
 
 将你有权访问的微信公众号文章保存为 Markdown，方便个人阅读、研究和知识整理。
 
@@ -21,12 +18,12 @@ WeChat to Markdown (wx2md) is a local-first Chrome/Edge extension developed by �
 - [使用支持](https://wx2md.com/support/)
 - [隐私政策](https://wx2md.com/privacy/)
 
-WeChat to Markdown 是一个本地优先的 Chrome 扩展：不需要账号、后端或数据库，文章解析和 Markdown 生成均在你的浏览器中完成。
+本仓库的 Community MVP 不需要账号、后端或数据库，文章解析和 Markdown 生成均在你的浏览器中完成。商店产品另有本地文章库、授权和更新服务，数据边界见官网隐私政策；以下功能、构建与权限说明仅针对开源 MVP。
 
 > [!IMPORTANT]
 > 本项目是一款通用的格式转换工具，不提供文章内容，也不代表用户取得了文章的复制、传播、改编或商业使用授权。请仅处理你有权访问和使用的内容。
 
-## 功能
+## 开源 MVP 功能
 
 - 识别当前微信公众号文章页
 - 提取标题、公众号、作者、发布时间和正文
@@ -41,7 +38,7 @@ WeChat to Markdown 是一个本地优先的 Chrome 扩展：不需要账号、�
 
 “下载文章图片”默认关闭：关闭时导出 `.md` 并保留网络图片；开启时导出 `.zip`，Markdown 中的图片地址会改为 `./images/` 下的本地文件。该偏好会保存在浏览器本地，并同时用于页面右下角的快捷保存按钮。
 
-如果个别图片下载失败，导出的 Markdown 会为这些图片保留原网络地址，并在完成时显示失败数量。当前版本只处理用户主动打开并点击保存的单篇文章，不提供批量抓取、自动遍历、登录绕过、付费内容解锁或访问控制规避能力。
+如果个别图片下载失败，导出的 Markdown 会为这些图片保留原网络地址，并在完成时显示失败数量。当前开源 MVP 只处理用户主动打开并点击保存的单篇公众号文章，不提供合集归档或批量处理。所有版本均不提供登录绕过、付费内容解锁或访问控制规避能力。
 
 ## 快捷键
 
@@ -49,19 +46,21 @@ WeChat to Markdown 是一个本地优先的 Chrome 扩展：不需要账号、�
 
 如需修改快捷键，请打开 `chrome://extensions/shortcuts`。如果扩展刚更新但当前文章页尚未刷新，快捷保存会通过扩展图标提示刷新页面后重试。
 
-当前版本：`v0.3.0`。
+当前开源 MVP 版本：`v0.3.0`，与商店产品版本独立。
 
 ## 安装
 
 ### 从 Chrome Web Store 安装（推荐）
 
-本扩展已上架 Chrome Web Store，打开商店页面即可一键安装，无需开发者模式：
+安装商店产品可直接使用免费功能，并按需购买会员，无需开发者模式。此安装包不是本仓库 `v0.3.0` 的编译产物：
 
 [![Install WeChat to Markdown from Chrome Web Store](https://storage.googleapis.com/web-dev-uploads/image/WlD8wC6g8gYhMCkbSEvY4Usoq1/HRs9MPufa1J1h5glNhut.png)](https://chromewebstore.google.com/detail/wechat-to-markdown/kbijkembfnijlgpkeofanhpoaefkddim)
 
 也可以直接在 Chrome Web Store 搜索 **WeChat to Markdown**。
 
-### 从源码构建
+### 从源码构建开源 MVP
+
+以下步骤仅构建本仓库的 Community 功能，不会获得商店产品的文章库、合集归档、普通网页适配或会员功能。
 
 需要 Node.js 20 或更高版本。
 
@@ -100,7 +99,7 @@ npm run build
 
 如果你的使用场景涉及组织内部共享、商业产品、批量处理、AI 数据集或跨境传输，请在使用前取得权利人授权并咨询专业法律人士。
 
-## 隐私与安全
+## 开源 MVP 的隐私与安全
 
 - 本项目不设置服务器，不收集账号、Cookie、浏览历史或导出的文章内容。
 - 扩展只在 `https://mp.weixin.qq.com/*` 页面注入内容脚本。
@@ -145,7 +144,7 @@ tests/        单元测试
 site/         说明：正式官网是 https://wx2md.com ，本目录不发布站点
 ```
 
-## 路线图
+## 开源 MVP 路线图
 
 - 可配置文件命名规则
 - 可选 Front Matter 字段
